@@ -711,6 +711,16 @@ body.albopen .gfab,body:has(.tlist:not([hidden])) .gfab,body:has(input:focus,tex
 .tlist{overscroll-behavior:contain}
 .dclose.locked{background:repeating-linear-gradient(135deg,#17171d 0 7px,#20202a 7px 14px)!important;color:#8b8b9a!important;border:1px dashed #4b4b5c!important;cursor:not-allowed;box-shadow:none!important}
 .dclose.locked .lkic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:7px}
+#cel.lgc .celbox{pointer-events:auto;border-color:#ffd34d;box-shadow:0 12px 40px rgba(0,0,0,.5),0 0 44px rgba(255,211,77,.35)}
+.lgbig{font-size:56px;line-height:1.05;animation:celspin .9s ease-out both}
+.celbox .lgsee{margin-top:12px;background:linear-gradient(135deg,#ffd34d,#e0a800);color:#3a2300;border:0;border-radius:99px;padding:10px 22px;font:700 14px "DM Sans",system-ui,sans-serif;cursor:pointer}
+.lgr{transition:opacity .9s,filter .9s}.lgr .ht i{transition:background .9s}
+.lgr.lgan{position:relative;overflow:hidden}.lgr.lgan>*{position:relative;z-index:1}
+.lgr.lgan::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#fff4c9,#ffe08a);opacity:0;transition:opacity .9s}
+.lgr.lgan.go{opacity:1;filter:none}.lgr.lgan.go::before{opacity:1}.lgr.lgan.go .ht i{background:#e0a800}
+.xint{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.8);font:600 13px "DM Sans",system-ui,sans-serif}
+.xint select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:8px 10px;font:inherit}.xint select option{color:#111}
+@media(max-width:520px){.xint span{display:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap">
 </head>
@@ -757,7 +767,7 @@ body.albopen .gfab,body:has(.tlist:not([hidden])) .gfab,body:has(input:focus,tex
 <dialog id="coldlg"><div id="cdbody"></div><div class="row" style="display:flex;flex-wrap:wrap"><button class="dclose pri" id="cdadd">Añadir cartas</button><button class="dclose" id="cdexp"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Exposición</button><button class="dclose clr" id="cddel">Eliminar colección</button><button class="dclose" id="cdclose">Cerrar</button></div></dialog>
 <dialog id="kpdlg"><div class="dh" style="background:linear-gradient(135deg,#ff9a5a,#e0562a);color:#fff"><h2>Añadir cartas</h2><div id="kpsub" style="font-size:13px"></div></div><div style="padding:12px 16px 0"><input id="kpq" class="cin" type="text" placeholder="Buscar por nombre o número" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar carta"></div><div id="kplist"></div><div class="row" style="display:flex;flex-wrap:wrap"><button class="dclose pri" id="kpok" style="margin-left:auto">Listo</button></div></dialog>
 <dialog id="cpdlg"><div class="dh" style="background:linear-gradient(135deg,#ff9a5a,#e0562a);color:#fff"><h2>Colecciones</h2><div id="cpsub" style="font-size:13px"></div></div><div id="cplist"></div><div class="cpnew"><input id="cpnew" class="cin" type="text" maxlength="60" placeholder="Nueva colección…" autocomplete="off" aria-label="Nombre de la nueva colección"><button type="button" class="cbtn" id="cpadd">Crear y añadir</button></div><div class="row" style="display:flex;flex-wrap:wrap"><button class="dclose pri" id="cpclose" style="margin-left:auto">Listo</button></div></dialog>
-<dialog id="expo" aria-label="Modo exposición"><div class="xtop"><b id="xtitle"></b><span id="xcount"></span></div><div class="xstage" id="xstage"></div><div class="xcap" id="xcap"></div><div class="xbar"><div class="xctl"><button type="button" id="xprev" aria-label="Carta anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="xplay" aria-label="Pausar o reproducir"></button><button type="button" id="xrand" aria-pressed="false" aria-label="Orden aleatorio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Aleatorio</button><button type="button" id="xnext" aria-label="Carta siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="dclose" id="xclose">Cerrar</button></div></dialog>
+<dialog id="expo" aria-label="Modo exposición"><div class="xtop"><b id="xtitle"></b><span id="xcount"></span></div><div class="xstage" id="xstage"></div><div class="xcap" id="xcap"></div><div class="xbar"><div class="xctl"><button type="button" id="xprev" aria-label="Carta anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="xplay" aria-label="Pausar o reproducir"></button><button type="button" id="xrand" aria-pressed="false" aria-label="Orden aleatorio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Aleatorio</button><button type="button" id="xnext" aria-label="Carta siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><label class="xint"><span>Cada</span><select id="xint" aria-label="Segundos entre cartas"><option value="3">3 s</option><option value="5" selected>5 s</option><option value="10">10 s</option></select></label></div><button class="dclose" id="xclose">Cerrar</button></div></dialog>
 <dialog id="pdlg"><div class="dh" style="background:#8ab4ff;color:#000"><h2 id="pdt">Añadir producto</h2></div><div class="ed" style="padding:12px 20px 4px">
 <label>Producto<input id="p-name" type="text" autocomplete="off" placeholder="Ej.: Lata de Mega Gengar"></label>
 <label>Precio (€)<input id="p-price" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej.: 24,95"></label>
@@ -1312,9 +1322,9 @@ function logros(){const x=ctx(),ownDex=new Set(x.base.map(dn)),lk=new Set(LEG.fl
  ["🌈","Multicolor","5 tipos distintos",types,5],["🎨","Arcoíris","10 tipos distintos",types,10],["🔥","Maestro de tipos","Los 18 tipos",types,18],
  ["🗣️","Políglota","2 idiomas distintos",langs,2],["🎌","Cuatro idiomas","Español, inglés, japonés y coreano",langs,4],["📦","Coleccionista de sets","5 sets distintos",sets,5],
  ["💶","Inversor","Gastar 100 € en cartas",x.spent,100],["💰","Gran inversor","Gastar 500 € en cartas",x.spent,500],["🥇","Carta de oro","Una carta que valga 50 €",maxV,50],["💎","Carta de diamante","Una carta que valga 100 €",maxV,100],
- ["🧩","Generación completa","Completa una generación",gens100,1],["🗂️","Medio Pokédex","Más de la mitad de las cartas",x.base.length,Math.ceil(all.length/2)],["🎯","Retador","Completa un reto de mini colección",retosOk,1],...PA()]}
+ ["🧩","Generación completa","Completa una generación",gens100,1],["🗂️","Medio Pokédex","Más de la mitad de las cartas",x.base.length,Math.ceil(all.length/2)],["🎯","Retador","Completa un reto de mini colección",retosOk,1],...lgExtra(x),...PA()]}
 function tabLogr(){stampLogros();const L=logros(),ok=L.filter(a=>a[3]>=a[4]||LGD[a[1]]).length,x=ctx(),ownDex=new Set(x.base.map(dn));
- return `<div class="stc"><h3>Logros <small class="mut">· ${ok} de ${L.length}</small></h3><div class="lgs">${L.map(([ic,nm,ds,cur,mx])=>{const e=cur>=mx||!!LGD[nm];return `<div class="lgr${e?" ok":""}"><span class="lgi">${ic}</span><b>${esc(nm)}</b><small>${esc(ds)}</small><div class="ht"><i style="width:${e?100:Math.min(100,cur/mx*100)}%"></i></div><small>${e?"¡Conseguido!"+(LGD[nm]?` <span class="lgd">· ${fdt(LGD[nm])}</span>`:""):(Math.floor(cur)===cur?cur:Math.floor(cur))+" / "+mx}</small></div>`}).join("")}</div></div>
+ return `<div class="stc"><h3>Logros <small class="mut">· ${ok} de ${L.length}</small></h3><div class="lgs">${L.map(([ic,nm,ds,cur,mx])=>{const e=cur>=mx||!!LGD[nm];return `<div class="lgr${e?" ok":""}" data-lg="${esc(nm)}" data-c="${cur}" data-m="${mx}"><span class="lgi">${ic}</span><b>${esc(nm)}</b><small>${esc(ds)}</small><div class="ht"><i style="width:${e?100:Math.min(100,cur/mx*100)}%"></i></div><small>${e?"¡Conseguido!"+(LGD[nm]?` <span class="lgd">· ${fdt(LGD[nm])}</span>`:""):(Math.floor(cur)===cur?cur:Math.floor(cur))+" / "+mx}</small></div>`}).join("")}</div></div>
  <div class="stc"><h3>Retos de mini colecciones</h3><div class="rts">${RETOS.map(([nm,l])=>{const have=l.filter(d=>ownDex.has(d)).length;return `<div class="rto${have===l.length?" ok":""}"><b>${esc(nm)}</b> <small class="mut">${have}/${l.length}</small><div class="ht"><i style="width:${have/l.length*100}%"></i></div><div class="chips">${l.map(d=>`<span class="${ownDex.has(d)?"on":""}">${esc(DEXMAP[d]?DEXMAP[d].name:"#"+d)}</span>`).join("")}</div></div>`}).join("")}</div></div>`}
 function tabUpd(){const own=OWN().sort((a,b)=>(a.vdt||"")<(b.vdt||"")?-1:(a.vdt||"")>(b.vdt||"")?1:0);if(!own.length)return '<div class="stc"><p class="mut">Todavía no hay cartas.</p></div>';
  const old=c=>!valOf(c)&&valOf(c)!==0||!c.vdt||(Date.now()-new Date(c.vdt+"T12:00:00"))>6048e5,pend=own.filter(old).length;
@@ -1325,7 +1335,7 @@ let STT="res",GMR={from:"",to:""};
 function ovHash(){document.querySelectorAll(".tlist").forEach(l=>{if(!l.closest("dialog"))l.hidden=true});document.querySelectorAll(".tbtn[aria-expanded]").forEach(b=>b.setAttribute("aria-expanded","false"));let h="";if(!$("alb").hidden)h="#album-"+ALB.p;else if(!$("stv").hidden)h="#stats-"+STT;else if(!$("prd").hidden)h="#productos";try{history.replaceState(null,"",h||location.pathname+location.search)}catch(e){}}
 function ovRestore(){const h=location.hash;let m;if(h==="#productos"){prdOpen();return}if((m=h.match(/^#album(?:-(\d+))?$/))){ALB.p=+(m[1]||0);albOpen()}else if((m=h.match(/^#stats(?:-(\w+))?$/))){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}}
 const STAB={res:tabRes,gan:tabGan,evo:tabEvo,lin:tabLin,logr:tabLogr,upd:tabUpd,pen:tabPen};
-function renderSt(){if($("stv").hidden)return;document.querySelectorAll("#stabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===STT));const od=[...$("stbody").querySelectorAll("details")].map(d=>d.open),sv=$("stv").scrollTop,sb=$("stbody").scrollTop;$("stbody").innerHTML=`<div class="stin">${STAB[STT]()}</div>`;$("stbody").querySelectorAll("details").forEach((d,i)=>{if(od[i])d.open=true});$("stv").scrollTop=sv;$("stbody").scrollTop=sb}
+function renderSt(){if($("stv").hidden)return;document.querySelectorAll("#stabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===STT));const od=[...$("stbody").querySelectorAll("details")].map(d=>d.open),sv=$("stv").scrollTop,sb=$("stbody").scrollTop;$("stbody").innerHTML=`<div class="stin">${STAB[STT]()}</div>`;$("stbody").querySelectorAll("details").forEach((d,i)=>{if(od[i])d.open=true});$("stv").scrollTop=sv;$("stbody").scrollTop=sb;if(STT==="logr"&&LGSHOW)setTimeout(lgAnim,80)}
 function stOpen(){if($("stv").hidden)lyPush("stv");$("stv").hidden=false;ovHash();document.body.style.overflow="hidden";document.body.classList.add("albopen");renderSt()}
 function stClose(){$("stv").hidden=true;ovHash();document.body.style.overflow="";document.body.classList.remove("albopen");lyDone("stv")}
 $("stbtn").onclick=stOpen;$("stclose").onclick=stClose;$("stabs").onclick=e=>{const b=e.target.closest("button");if(b){STT=b.dataset.t;$("stbody").scrollTop=0;ovHash();renderSt()}};
@@ -1516,8 +1526,11 @@ function lgHist(){const lk=new Set(LEG.flatMap(y=>y.list.map(c=>c.key))),pk=new 
    add("n",S.n,e.d);add("nb",S.nb,e.d);add("reg",S.reg,e.d);add("leg",S.leg,e.d);add("par",S.par,e.d);add("spent",S.spent,e.d);add("types",S.types.size,e.d);add("langs",S.langs.size,e.d);add("sets",S.sets.size,e.d)}
   else{S.pn++;S.ps+=+q.price||0;if(q.gen)S.pg.add(q.gen);if(q.lang==="ja")S.pja++;if(q.lang==="ko")S.pko++;add("pn",S.pn,e.d);add("ps",S.ps,e.d);add("pg",S.pg.size,e.d);add("pja",S.pja,e.d);add("pko",S.pko,e.d)}}
  return h}
-function stampLogros(){let ch=false,h=null;if(!LGD.__bn2){delete LGD["Buen negocio"];LGD.__bn2=1;ch=true}for(const [ic,nm,ds,cur,mx] of logros()){if(cur<mx||LGD[nm])continue;h=h||lgHist();const m=LM[nm],f=m&&h[m]?h[m].find(x=>x[0]>=mx):null;LGD[nm]=f?f[1]:today();ch=true}
- if(ch)try{localStorage.setItem("pokecards-logros-v1",JSON.stringify(LGD))}catch(e){}}
+var LGX_READY=false,LGSHOW=null,LGQ=null,LGBUSY=false;
+function stampLogros(){let ch=false,h=null;const fresh=[];if(!LGD.__bn2){delete LGD["Buen negocio"];LGD.__bn2=1;ch=true}for(const [ic,nm,ds,cur,mx] of logros()){if(cur<mx||LGD[nm])continue;h=h||lgHist();const m=LM[nm],f=m&&h[m]?h[m].find(x=>x[0]>=mx):null;LGD[nm]=f?f[1]:today();ch=true;fresh.push([ic,nm,ds])}
+ const quiet=!LGD.__v5;if(quiet&&LGX_READY){LGD.__v5=1;ch=true}
+ if(ch)try{localStorage.setItem("pokecards-logros-v1",JSON.stringify(LGD))}catch(e){}
+ if(!quiet&&fresh.length){LGQ=LGQ||[];fresh.forEach(f=>LGQ.push(f));setTimeout(lgNext,700)}}
 // ===== Botón Atrás del móvil: cierra la pantalla de arriba y avisa si hay cambios sin guardar =====
 const LY=[];let LSKIP=0,EDIT=null;const PE={base:""};
 function lyPush(n){let ok=true;try{history.pushState({ly:LY.length+1},"",location.href)}catch(e){ok=false}LY.push({n,ok})}
@@ -1761,14 +1774,14 @@ $("colbtn").onclick=()=>{if(CUR)cpOpen(CUR.key)};
 /* exposición */
 const XS={base:[],list:[],i:0,play:true,rand:false,t:0};
 const XPLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Reproducir',XPAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>Pausa';
-function xTick(){clearInterval(XS.t);if(XS.play&&XS.list.length>1&&!document.hidden)XS.t=setInterval(()=>xGo(1),5000);$("xplay").innerHTML=XS.play?XPAUSE:XPLAY}
+function xTick(){clearInterval(XS.t);if(XS.play&&XS.list.length>1&&!document.hidden)XS.t=setInterval(()=>xGo(1),(XS.int||5)*1000);$("xplay").innerHTML=XS.play?XPAUSE:XPLAY}
 function xShow(dir){const l=XS.list;if(!l.length)return;const c=l[XS.i],st=$("xstage");$("xcount").textContent=(XS.i+1)+" / "+l.length;
  $("xcap").innerHTML=`<b>${esc(c.card||c.name)}</b><span>${[c.name,c.set,c.num?"Nº "+c.num:"",c.lang&&LN[c.lang]?LN[c.lang]:""].filter(Boolean).map(esc).join(" · ")}</span>`;
  const el=document.createElement("div");el.className="xslide"+(dir<0?" xl":"");el.innerHTML=`<div class="holo"><img src="${THUMB[c.key]||picFor(c.key)}" alt="" draggable="false"></div>`;st.innerHTML="";st.appendChild(el);
  const key=c.key;fotoGet(key).then(f=>{if(f&&XS.list[XS.i]&&XS.list[XS.i].key===key){const im=el.querySelector("img");if(im)im.src=f}}).catch(()=>{})}
 function xGo(d){const n=XS.list.length;if(!n)return;XS.i=(XS.i+d+n)%n;xShow(d)}
 function xMan(d){xGo(d);xTick()}
-function expoOpen(cards,title){XS.base=cards.slice();XS.list=cards.slice();XS.i=0;XS.play=true;XS.rand=false;$("xrand").setAttribute("aria-pressed","false");$("xtitle").textContent=title||"Exposición";xShow(1);xTick();$("expo").showModal()}
+function expoOpen(cards,title){EXPN++;try{localStorage.setItem("pokecards-expn-v1",EXPN)}catch(e){}XS.int=(()=>{try{return +localStorage.getItem("pokecards-xint-v1")||5}catch(e){return 5}})();$("xint").value=String(XS.int);setTimeout(stampLogros,400);XS.base=cards.slice();XS.list=cards.slice();XS.i=0;XS.play=true;XS.rand=false;$("xrand").setAttribute("aria-pressed","false");$("xtitle").textContent=title||"Exposición";xShow(1);xTick();$("expo").showModal()}
 $("xprev").onclick=()=>xMan(-1);$("xnext").onclick=()=>xMan(1);
 $("xplay").onclick=()=>{XS.play=!XS.play;xTick()};
 $("xrand").onclick=()=>{XS.rand=!XS.rand;$("xrand").setAttribute("aria-pressed",XS.rand);const cur=XS.list[XS.i];let l=XS.base.slice();if(XS.rand){for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}}XS.list=l;XS.i=Math.max(0,l.findIndex(x=>x===cur));xTick()};
@@ -1781,6 +1794,28 @@ $("vexpo").onclick=()=>{const l=favList().filter(x=>THUMB[x.key]);if(!l.length){
 
 /* un toque fuera de un desplegable abierto solo lo cierra (no activa la carta de debajo) */
 document.addEventListener("click",e=>{const op=[...document.querySelectorAll(".tlist")].filter(l=>!l.hidden&&!l.closest("dialog"));if(!op.length)return;if(e.target.closest(".tlist,.tbtn,input,select,textarea,label,.xclr,#fclr"))return;document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape"}));e.preventDefault();e.stopPropagation()},true);
+
+/* ===== logros nuevos, celebración de logros y control de la exposición ===== */
+let EXPN=0;try{EXPN=+localStorage.getItem("pokecards-expn-v1")||0}catch(e){}
+function lgExtra(x){let cols=0,maxCol=0,fav=0,hist=0,ex=0,ok=false;const defs=x.own.filter(c=>c.st==="def").length,rars=new Set(x.own.map(c=>c.kd).filter(Boolean)).size,lux=x.own.filter(c=>["Rara Ilustración Especial","Rara Híper","Rara Híper Mega","Rara Secreta"].includes(c.kd)).length;
+ try{cols=COLS.length;maxCol=Math.max(0,...COLS.map(c=>colCards(c).length));fav=favList().length;hist=Object.values(HIST).reduce((n,l)=>n+(Array.isArray(l)?l.length:0),0);ex=EXPN;ok=true}catch(e){}
+ if(ok)LGX_READY=true;
+ return[["💠","Rareza variada","Cartas de 5 rarezas distintas",rars,5],["🎴","Coleccionista de rarezas","Cartas de 10 rarezas distintas",rars,10],["✨","Rareza de lujo","Una carta de Rara Ilustración Especial, Híper o Secreta",lux,1],["📚","Primera colección","Crea tu primera colección",cols,1],["🗃️","Curador","Crea 3 colecciones",cols,3],["🖼️","Galería","Una colección con 10 cartas",maxCol,10],["🎬","Primera exposición","Abre el modo exposición",ex,1],["🍿","Galerista","Abre el modo exposición 10 veces",ex,10],["🌟","Vitrina llena","Pon 6 cartas en tu vitrina",fav,6],["🔒","Decidido","Marca 10 cartas como definitivas",defs,10],["🧭","Sin dudas","Marca 50 cartas como definitivas",defs,50],["🔁","Mejorando","Sustituye una carta por otra mejor",hist,1]]}
+function lgNext(){if(LGBUSY||!LGQ||!LGQ.length)return;if(document.getElementById("cel")){setTimeout(lgNext,900);return}celebrateLogro(LGQ.shift())}
+function celebrateLogro(f){try{LGBUSY=true;const rm=matchMedia("(prefers-reduced-motion:reduce)").matches,el=document.createElement("div");el.id="cel";el.className="lgc";el.setAttribute("popover","manual");let cf="";
+ if(!rm){const cols=["#ffd34d","#ffe9a8","#ff7ab8","#7aa2ff","#5be3a5","#ffffff"];for(let i=0;i<54;i++)cf+=`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${cols[i%cols.length]};animation-delay:${(Math.random()*.4).toFixed(2)}s;animation-duration:${(1.4+Math.random()*1.2).toFixed(2)}s;--dx:${(Math.random()*160-80).toFixed(0)}px;--rot:${(Math.random()*720-360).toFixed(0)}deg"></i>`}
+ el.innerHTML=`${cf}<div class="celbox"><div class="lgbig">${f[0]}</div><b>¡Logro conseguido!</b><span>${esc(f[1])}</span><small>${esc(f[2])}</small><button type="button" class="lgsee" id="lgsee">Ver logro</button></div>`;
+ document.body.append(el);if(el.showPopover)el.showPopover();try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(e){}
+ let done=false;const close=go=>{if(done)return;done=true;el.classList.add("out");setTimeout(()=>{try{el.hidePopover&&el.hidePopover()}catch(e){}el.remove();LGBUSY=false;if(go){LGSHOW=f[1];openLogro()}setTimeout(lgNext,500)},go?60:420)};
+ const t=setTimeout(()=>close(false),9000);el.querySelector("#lgsee").onclick=()=>{clearTimeout(t);close(true)}}catch(e){LGBUSY=false}}
+function openLogro(){document.querySelectorAll("dialog[open]").forEach(d=>{try{d.close()}catch(e){}});STT="logr";if($("stv").hidden)stOpen();else renderSt()}
+function lgAnim(){const nm=LGSHOW;LGSHOW=null;const el=[...document.querySelectorAll("#stbody .lgr")].find(e=>e.dataset.lg===nm);if(!el)return;
+ const m=+el.dataset.m||1,bar=el.querySelector(".ht i"),sm=el.querySelectorAll("small"),txt=sm[sm.length-1],fin=txt.innerHTML,prev=Math.max(0,m-1);
+ el.classList.remove("ok");el.classList.add("lgan");bar.style.transition="none";bar.style.width=(prev/m*100)+"%";txt.textContent=prev+" / "+m;el.scrollIntoView({block:"center",behavior:"smooth"});
+ setTimeout(()=>{bar.style.transition="width 1.1s cubic-bezier(.2,.8,.2,1)";bar.style.width="100%"},800);
+ setTimeout(()=>{el.classList.add("go");txt.innerHTML=fin},2000);
+ setTimeout(()=>{el.classList.add("ok");el.classList.remove("lgan","go");bar.style.transition="";bar.style.width=""},3200)}
+$("xint").onchange=()=>{XS.int=+$("xint").value||5;try{localStorage.setItem("pokecards-xint-v1",XS.int)}catch(e){}xTick()};
 </script>
 </body>
 </html>
