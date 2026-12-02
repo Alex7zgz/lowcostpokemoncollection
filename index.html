@@ -721,6 +721,10 @@ body.albopen .gfab,body:has(.tlist:not([hidden])) .gfab,body:has(input:focus,tex
 .xint{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.8);font:600 13px "DM Sans",system-ui,sans-serif}
 .xint select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:8px 10px;font:inherit}.xint select option{color:#111}
 @media(max-width:520px){.xint span{display:none}}
+.lgseg{display:flex;gap:6px;margin:0 0 12px;padding:4px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2)}
+.lgseg button{flex:1;border:0;border-radius:11px;padding:10px 8px;background:transparent;color:#fff;font:700 14px "DM Sans",system-ui,sans-serif;cursor:pointer}
+.lgseg button small{font-weight:600;opacity:.8;margin-left:4px}
+.lgseg button[aria-pressed=true]{background:#fff;color:#16203a;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap">
 </head>
@@ -868,7 +872,7 @@ function render0(){
  $("sum").hidden=v==="dex"||!v||v==="col";$("tsum").hidden=true;$("esum").hidden=true;$("grid").className=v==="dex"?"grid":"stack";
  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));gstats();
  if(!v){$("grid").innerHTML="";return}
- if(v==="col"){renderCols();return}
+ if(v==="col"){try{renderCols()}catch(e){}return}
  if(v==="dex"){tsum();const list=all.filter(c=>(S.gen==="all"||c.gen===S.gen)&&(S.type==="all"||c.type===S.type)&&stOk(c)&&qOk(c,q)&&flOk(c));
   const act=q||S.type!=="all"||S.gen!=="all"||S.sel.size||flAct();
   $("grid").innerHTML=!act?`<p class="empty">Busca un Pokémon por nombre o número, elige un tipo o una generación, o usa los filtros Adquisición o Estado para ver las cartas.</p>`:list.length?list.sort((a,b)=>{const inv=S.sort==="dr",gd=parseInt(a.gen.slice(4))-parseInt(b.gen.slice(4));if(S.sort!=="dex"&&!inv)return (b.owned-a.owned)||(a.owned&&b.owned?cmpOwned(a,b):0)||gd;return (inv?-gd:gd)||(b.owned-a.owned)||(inv?(+b.dex.slice(1))-(+a.dex.slice(1)):0)||(a.owned&&b.owned?cmpOwned(a,b):0)}).map(c=>slot(c)).join(""):none;return}
@@ -1323,9 +1327,11 @@ function logros(){const x=ctx(),ownDex=new Set(x.base.map(dn)),lk=new Set(LEG.fl
  ["🗣️","Políglota","2 idiomas distintos",langs,2],["🎌","Cuatro idiomas","Español, inglés, japonés y coreano",langs,4],["📦","Coleccionista de sets","5 sets distintos",sets,5],
  ["💶","Inversor","Gastar 100 € en cartas",x.spent,100],["💰","Gran inversor","Gastar 500 € en cartas",x.spent,500],["🥇","Carta de oro","Una carta que valga 50 €",maxV,50],["💎","Carta de diamante","Una carta que valga 100 €",maxV,100],
  ["🧩","Generación completa","Completa una generación",gens100,1],["🗂️","Medio Pokédex","Más de la mitad de las cartas",x.base.length,Math.ceil(all.length/2)],["🎯","Retador","Completa un reto de mini colección",retosOk,1],...lgExtra(x),...PA()]}
-function tabLogr(){stampLogros();const L=logros(),ok=L.filter(a=>a[3]>=a[4]||LGD[a[1]]).length,x=ctx(),ownDex=new Set(x.base.map(dn));
- return `<div class="stc"><h3>Logros <small class="mut">· ${ok} de ${L.length}</small></h3><div class="lgs">${L.map(([ic,nm,ds,cur,mx])=>{const e=cur>=mx||!!LGD[nm];return `<div class="lgr${e?" ok":""}" data-lg="${esc(nm)}" data-c="${cur}" data-m="${mx}"><span class="lgi">${ic}</span><b>${esc(nm)}</b><small>${esc(ds)}</small><div class="ht"><i style="width:${e?100:Math.min(100,cur/mx*100)}%"></i></div><small>${e?"¡Conseguido!"+(LGD[nm]?` <span class="lgd">· ${fdt(LGD[nm])}</span>`:""):(Math.floor(cur)===cur?cur:Math.floor(cur))+" / "+mx}</small></div>`}).join("")}</div></div>
- <div class="stc"><h3>Retos de mini colecciones</h3><div class="rts">${RETOS.map(([nm,l])=>{const have=l.filter(d=>ownDex.has(d)).length;return `<div class="rto${have===l.length?" ok":""}"><b>${esc(nm)}</b> <small class="mut">${have}/${l.length}</small><div class="ht"><i style="width:${have/l.length*100}%"></i></div><div class="chips">${l.map(d=>`<span class="${ownDex.has(d)?"on":""}">${esc(DEXMAP[d]?DEXMAP[d].name:"#"+d)}</span>`).join("")}</div></div>`}).join("")}</div></div>`}
+var LGT="lg";
+function tabLogr(){stampLogros();const L=logros(),ok=L.filter(a=>a[3]>=a[4]||LGD[a[1]]).length,x=ctx(),ownDex=new Set(x.base.map(dn)),rdone=RETOS.filter(([nm,l])=>l.every(d=>ownDex.has(d))).length;
+ const seg=`<div class="lgseg" role="tablist"><button type="button" role="tab" data-lgt="lg" aria-pressed="${LGT==="lg"}">Logros <small>${ok}/${L.length}</small></button><button type="button" role="tab" data-lgt="rt" aria-pressed="${LGT==="rt"}">Retos <small>${rdone}/${RETOS.length}</small></button></div>`;
+ if(LGT==="rt")return seg+`<div class="stc"><h3>Retos de mini colecciones <small class="mut">· ${rdone} de ${RETOS.length}</small></h3><p class="mut" style="margin:0 0 10px;font-size:12.5px">Completa cada grupo de Pokémon relacionados para conseguir el reto.</p><div class="rts">${RETOS.map(([nm,l])=>{const have=l.filter(d=>ownDex.has(d)).length;return `<div class="rto${have===l.length?" ok":""}"><b>${esc(nm)}</b> <small class="mut">${have}/${l.length}</small><div class="ht"><i style="width:${have/l.length*100}%"></i></div><div class="chips">${l.map(d=>`<span class="${ownDex.has(d)?"on":""}">${esc(DEXMAP[d]?DEXMAP[d].name:"#"+d)}</span>`).join("")}</div></div>`}).join("")}</div></div>`;
+ return seg+`<div class="stc"><h3>Logros <small class="mut">· ${ok} de ${L.length}</small></h3><div class="lgs">${L.map(([ic,nm,ds,cur,mx])=>{const e=cur>=mx||!!LGD[nm];return `<div class="lgr${e?" ok":""}" data-lg="${esc(nm)}" data-c="${cur}" data-m="${mx}"><span class="lgi">${ic}</span><b>${esc(nm)}</b><small>${esc(ds)}</small><div class="ht"><i style="width:${e?100:Math.min(100,cur/mx*100)}%"></i></div><small>${e?"¡Conseguido!"+(LGD[nm]?` <span class="lgd">· ${fdt(LGD[nm])}</span>`:""):(Math.floor(cur)===cur?cur:Math.floor(cur))+" / "+mx}</small></div>`}).join("")}</div></div>`}
 function tabUpd(){const own=OWN().sort((a,b)=>(a.vdt||"")<(b.vdt||"")?-1:(a.vdt||"")>(b.vdt||"")?1:0);if(!own.length)return '<div class="stc"><p class="mut">Todavía no hay cartas.</p></div>';
  const old=c=>!valOf(c)&&valOf(c)!==0||!c.vdt||(Date.now()-new Date(c.vdt+"T12:00:00"))>6048e5,pend=own.filter(old).length;
  return `<div class="stc"><h3>Actualizar valores <small class="mut">· ${pend} pendientes (sin valor o de más de 7 días)</small></h3><p class="mut">Abre cada carta en Cardmarket, copia su «Precio medio de 7 días» y escríbelo. Pulsa Enter para guardar y pasar a la siguiente. Salen primero las más desactualizadas.</p>
@@ -1341,7 +1347,7 @@ function stClose(){$("stv").hidden=true;ovHash();document.body.style.overflow=""
 $("stbtn").onclick=stOpen;$("stclose").onclick=stClose;$("stabs").onclick=e=>{const b=e.target.closest("button");if(b){STT=b.dataset.t;$("stbody").scrollTop=0;ovHash();renderSt()}};
 $("stbody").addEventListener("change",e=>{const i=e.target.closest(".upi");if(!i)return;const r=i.closest(".upr");if(setVal(r.dataset.k,i.value)){const c=ENT[r.dataset.k];r.querySelector(".upd").textContent=valOf(c)!==null?eur2(valOf(c))+" · "+fdt(c.vdt):"Sin valor";r.classList.remove("old")}});
 $("stbody").addEventListener("change",e=>{if(e.target.id==="gm-from"||e.target.id==="gm-to"){GMR={from:$("gm-from").value||"",to:$("gm-to").value||""};renderSt()}else if(e.target.id==="ev-from"||e.target.id==="ev-to"){EMR={from:$("ev-from").value||"",to:$("ev-to").value||""};renderSt()}});
-$("stbody").addEventListener("click",e=>{if(e.target.id==="ev-rst"){EMR={from:"",to:""};renderSt();return}const op=e.target.closest("[data-open]");if(op){open_(op.dataset.open);return}if(e.target.closest("[data-valtot]")){listDlg("val");return}if(e.target.id==="gm-rst"){GMR={from:"",to:""};renderSt()}});
+$("stbody").addEventListener("click",e=>{const lt=e.target.closest("[data-lgt]");if(lt){LGT=lt.dataset.lgt;renderSt();$("stv").scrollTop=0;$("stbody").scrollTop=0;return}if(e.target.id==="ev-rst"){EMR={from:"",to:""};renderSt();return}const op=e.target.closest("[data-open]");if(op){open_(op.dataset.open);return}if(e.target.closest("[data-valtot]")){listDlg("val");return}if(e.target.id==="gm-rst"){GMR={from:"",to:""};renderSt()}});
 $("stbody").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("upi")){e.preventDefault();const l=[...document.querySelectorAll(".upi")],n=l[l.indexOf(e.target)+1];e.target.blur();if(n){n.focus();n.scrollIntoView({block:"center"})}}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("stv").hidden&&!document.querySelector("dialog[open]"))stClose()});
 // ----- Recomendación del día -----
@@ -1805,10 +1811,10 @@ function lgNext(){if(LGBUSY||!LGQ||!LGQ.length)return;if(document.getElementById
 function celebrateLogro(f){try{LGBUSY=true;const rm=matchMedia("(prefers-reduced-motion:reduce)").matches,el=document.createElement("div");el.id="cel";el.className="lgc";el.setAttribute("popover","manual");let cf="";
  if(!rm){const cols=["#ffd34d","#ffe9a8","#ff7ab8","#7aa2ff","#5be3a5","#ffffff"];for(let i=0;i<54;i++)cf+=`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${cols[i%cols.length]};animation-delay:${(Math.random()*.4).toFixed(2)}s;animation-duration:${(1.4+Math.random()*1.2).toFixed(2)}s;--dx:${(Math.random()*160-80).toFixed(0)}px;--rot:${(Math.random()*720-360).toFixed(0)}deg"></i>`}
  el.innerHTML=`${cf}<div class="celbox"><div class="lgbig">${f[0]}</div><b>¡Logro conseguido!</b><span>${esc(f[1])}</span><small>${esc(f[2])}</small><button type="button" class="lgsee" id="lgsee">Ver logro</button></div>`;
- document.body.append(el);if(el.showPopover)el.showPopover();try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(e){}
+ (([...document.querySelectorAll("dialog[open]")].pop())||document.body).append(el);if(el.showPopover)el.showPopover();try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(e){}
  let done=false;const close=go=>{if(done)return;done=true;el.classList.add("out");setTimeout(()=>{try{el.hidePopover&&el.hidePopover()}catch(e){}el.remove();LGBUSY=false;if(go){LGSHOW=f[1];openLogro()}setTimeout(lgNext,500)},go?60:420)};
  const t=setTimeout(()=>close(false),9000);el.querySelector("#lgsee").onclick=()=>{clearTimeout(t);close(true)}}catch(e){LGBUSY=false}}
-function openLogro(){document.querySelectorAll("dialog[open]").forEach(d=>{try{d.close()}catch(e){}});STT="logr";if($("stv").hidden)stOpen();else renderSt()}
+function openLogro(){document.querySelectorAll("dialog[open]").forEach(d=>{try{d.close()}catch(e){}});STT="logr";LGT="lg";if($("stv").hidden)stOpen();else renderSt()}
 function lgAnim(){const nm=LGSHOW;LGSHOW=null;const el=[...document.querySelectorAll("#stbody .lgr")].find(e=>e.dataset.lg===nm);if(!el)return;
  const m=+el.dataset.m||1,bar=el.querySelector(".ht i"),sm=el.querySelectorAll("small"),txt=sm[sm.length-1],fin=txt.innerHTML,prev=Math.max(0,m-1);
  el.classList.remove("ok");el.classList.add("lgan");bar.style.transition="none";bar.style.width=(prev/m*100)+"%";txt.textContent=prev+" / "+m;el.scrollIntoView({block:"center",behavior:"smooth"});
@@ -1816,6 +1822,7 @@ function lgAnim(){const nm=LGSHOW;LGSHOW=null;const el=[...document.querySelecto
  setTimeout(()=>{el.classList.add("go");txt.innerHTML=fin},2000);
  setTimeout(()=>{el.classList.add("ok");el.classList.remove("lgan","go");bar.style.transition="";bar.style.width=""},3200)}
 $("xint").onchange=()=>{XS.int=+$("xint").value||5;try{localStorage.setItem("pokecards-xint-v1",XS.int)}catch(e){}xTick()};
+if(S.view==="col"){try{renderCols()}catch(e){}}
 </script>
 </body>
 </html>
