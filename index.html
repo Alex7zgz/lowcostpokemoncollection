@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <script>try{const t=localStorage.getItem("pokecards-theme-v1");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<script>try{if(sessionStorage.getItem("pc-splash")||location.hash)document.documentElement.classList.add("nosp")}catch(e){}</script>
+<script>try{if(sessionStorage.getItem("pc-splash")||location.hash)document.documentElement.classList.add("nosp");else document.documentElement.classList.add("sp")}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mi colección de cartas Pokémon</title>
@@ -725,6 +725,7 @@ body.albopen .gfab,body:has(.tlist:not([hidden])) .gfab,body:has(input:focus,tex
 .lgseg button{flex:1;border:0;border-radius:11px;padding:10px 8px;background:transparent;color:#fff;font:700 14px "DM Sans",system-ui,sans-serif;cursor:pointer}
 .lgseg button small{font-weight:600;opacity:.8;margin-left:4px}
 .lgseg button[aria-pressed=true]{background:#fff;color:#16203a;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+html.sp,html.sp body{background:#0d0a2c!important}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap">
 </head>
@@ -1567,7 +1568,7 @@ if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventLis
 (function(){const sp=document.getElementById("splash");if(!sp)return;
 let seen=false;try{seen=!!sessionStorage.getItem("pc-splash");sessionStorage.setItem("pc-splash","1")}catch(e){}
 if(seen||location.hash){sp.hidden=true;return}
-const hide=()=>{if(sp.classList.contains("out"))return;sp.classList.add("out");setTimeout(()=>{sp.hidden=true;sp.classList.remove("out");window.scrollTo(0,0)},320)};sp.hidden=false;
+const hide=()=>{if(sp.classList.contains("out"))return;sp.classList.add("out");document.documentElement.classList.remove("sp");setTimeout(()=>{sp.hidden=true;sp.classList.remove("out");window.scrollTo(0,0)},320)};sp.hidden=false;
 const vis=()=>!sp.hidden&&!sp.classList.contains("out");
 try{const o=all.filter(c=>c.owned).length,t=all.length,p=t?o/t*100:0,L=2*Math.PI*86,h=document.getElementById("sprg");h.insertAdjacentHTML("afterbegin",`<svg width="196" height="196" viewBox="0 0 196 196" role="img" aria-label="Progreso de la colección"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd34d"/><stop offset=".55" stop-color="#ff7ab8"/><stop offset="1" stop-color="#7aa2ff"/></linearGradient></defs><circle cx="98" cy="98" r="86" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="9"/><circle cx="98" cy="98" r="86" fill="none" stroke="url(#spg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(p/100*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 98 98)"/></svg>`);document.getElementById("sppct").innerHTML=`<b>${p.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})} %</b><span>${o} de ${t} cartas</span>`}catch(e){}
 try{const dd=OWN().filter(c=>c.date);if(dd.length){let l=dd[0];dd.forEach(c=>{if(c.date>=l.date)l=c});const d0=new Date(l.date+"T12:00:00"),n=Math.max(0,Math.floor((Date.now()-d0)/864e5)),pl=(k,u,us)=>"hace "+k+" "+(k===1?u:us);const w=n===0?"hoy":n===1?"ayer":n<30?pl(n,"día","días"):n<365?pl(Math.floor(n/30),"mes","meses"):pl(Math.floor(n/365),"año","años");document.getElementById("spsub").textContent="Última carta: "+(l.card||l.name)+" · "+w}}catch(e){}
